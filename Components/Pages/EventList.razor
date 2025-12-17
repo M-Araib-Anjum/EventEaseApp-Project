@@ -1,0 +1,37 @@
+@page "/events"
+@using EventEaseApp.Models
+
+<div class="container mt-4">
+    <h3 class="mb-4">Upcoming Events</h3>
+
+    @if (Events == null || !Events.Any())
+    {
+        <div class="alert alert-info">No events found at the moment.</div>
+    }
+    else
+    {
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            @foreach (var eventItem in Events)
+            {
+                @* Step 3: Performance optimize karne ke liye @key ka istemal *@
+                <div @key="eventItem.Id">
+                    <EventCard Event="eventItem" />
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private List<EventModel> Events { get; set; } = new List<EventModel>();
+
+    protected override void OnInitialized()
+    {
+        // Mock data loading
+        Events.Add(new EventModel { Id = 1, Name = "Corporate Workshop", Date = DateTime.Now.AddDays(10), Location = "Main Hall" });
+        Events.Add(new EventModel { Id = 2, Name = "Developer Summit", Date = DateTime.Now.AddDays(20), Location = "Tech Center" });
+        
+        // Testing Step 4: Khali data handle karne ke liye test case
+        Events.Add(new EventModel { Id = 3, Name = "", Date = DateTime.Now, Location = "" });
+    }
+}

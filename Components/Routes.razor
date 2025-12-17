@@ -1,0 +1,14 @@
+﻿@using EventEaseApp.Components.Pages
+
+<Router AppAssembly="@typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(Layout.MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(Layout.MainLayout)">
+            @* Jab koi page nahi milega, to ye automatic Error404 dikhaye ga *@
+            <Error404 />
+        </LayoutView>
+    </NotFound>
+</Router>

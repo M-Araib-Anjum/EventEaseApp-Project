@@ -1,0 +1,20 @@
+@if (Event != null && !string.IsNullOrEmpty(Event.Name))
+{
+    <div class="card" style="width: 18rem; border: 1px solid #ddd; padding: 15px; border-radius: 8px; margin-bottom: 20px; background-color: #f8f9fa;">
+        <div class="card-body">
+            <h5 class="card-title" style="color: #007bff;">@Event.Name</h5>
+            <p><strong>Date:</strong> @(Event.Date == default ? "TBD" : Event.Date.ToShortDateString())</p>
+            <p><strong>Location:</strong> @(string.IsNullOrEmpty(Event.Location) ? "Remote" : Event.Location)</p>
+            <a href="/event-details/@Event.Id" class="btn btn-primary w-100">View Details</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">Invalid Event Data</div>
+}
+
+@code {
+    [Parameter]
+    public EventEaseApp.Models.EventModel? Event { get; set; }
+}
